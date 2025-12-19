@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <title>Pharmacy FAQ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #3b4e45;
+            min-height: 100vh;
+            padding: 40px 20px;
+
+            height: 100%;
+            margin: 0;          
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin-top: 35px;
+            color: white;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .faq-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .faq-question {
+            padding: 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .faq-question h3 {
+            color: #2d3748;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0;
+            flex: 1;
+        }
+
+        .toggle-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #3b4e45;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+            margin-left: 16px;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer-content {
+            padding: 0 24px 24px 24px;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+        .faq-item.active .toggle-icon {
+            transform: rotate(45deg);
+        }
+
+        @media (max-width: 640px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .faq-question {
+                padding: 20px;
+            }
+            
+            .faq-question h3 {
+                font-size: 1rem;
+            }
+        }
+
+        /*-------------------------------------------head---------------------------------------*/
+
+        .header {
+    background-color: rgb(255, 255, 255);
+    padding: 10px 0 ;
+   /* position: absolute;*/       
+    width: 100%;     
+    z-index: 1000;  
+    box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "Bebas Neue", sans-serif;
+    padding: 0 20px;
+    position: relative;
+}
+
+.header-content img {
+    margin-top: 10px;
+    width: 200px; 
+    height: auto;
+    margin-left: 80px;
+    z-index: 1002;
+    position: relative;
+}
+
+/* Hide the checkbox */
+.menu-toggle-input {
+    display: none;
+}
+
+/* Hamburger icon */
+.menu-toggle-label {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1003;
+    position: relative;
+}
+
+.menu-toggle-label span {
+    width: 28px;
+    height: 3px;
+    background-color: #3b4e45;
+    margin: 4px 0;
+    transition: all 0.3s ease;
+    display: block;
+}
+
+.nav-menu ul {
+    font-size: 25px;
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    padding: 0;
+    margin: 0;
+    margin-right: 130px;
+}
+
+.nav-menu ul li a {
+    text-decoration: none;
+    color: #3b4e45;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.nav-menu ul li a:hover {
+    color: #5a7a68;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+    .header-content {
+        padding: 0 15px;
+    }
+    
+    .header-content img {
+        width: 120px;
+        margin-left: 0;
+    }
+    
+    /* Show hamburger menu */
+    .menu-toggle-label {
+        display: flex;
+    }
+    
+    /* Hide menu by default */
+    .nav-menu {
+        position: absolute;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background-color: white;
+        transition: right 0.4s ease;
+        box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+        z-index: 1002;
+        overflow-y: auto;
+    }
+    
+    /* Show menu when checkbox is checked */
+    .menu-toggle-input:checked ~ .nav-menu {
+        right: 0;
+    }
+    
+    /* Animate hamburger to X when checked */
+    .menu-toggle-input:checked + .menu-toggle-label span:nth-child(1) {
+        transform: rotate(45deg) translate(9px, 9px);
+    }
+    
+    .menu-toggle-input:checked + .menu-toggle-label span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .menu-toggle-input:checked + .menu-toggle-label span:nth-child(3) {
+        transform: rotate(-45deg) translate(9px, -9px);
+    }
+    
+    .nav-menu ul {
+        flex-direction: column;
+        margin: 80px 0 0 0;
+        gap: 0;
+        width: 100%;
+    }
+    
+    .nav-menu ul li {
+        width: 100%;
+        text-align: left;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .nav-menu ul li a {
+        display: block;
+        padding: 20px 30px;
+        font-size: 22px;
+    }
+}
+
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+    <div class="header-content">
+        <img src="logo.png" alt="amjad.logo">
+        <input type="checkbox" id="menu-toggle" class="menu-toggle-input">
+        <label for="menu-toggle" class="menu-toggle-label">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        <nav class="nav-menu">
+            <ul>
+                <li><a  href="index.html">Home</a></li>
+                <li><a href="index-1-prod.html">Shop</a></li>
+                <li><a href="ask.html">Ask</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+
+    <div class="container">
+        <h1>Most Asked Questions</h1>
+        <p class="subtitle">Find answers to common questions about our pharmacy services</p>
+
+        <div class="faq-list">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>What are your pharmacy hours?</h3>
+                    <div class="toggle-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        We're open Monday through Friday from 9:00 AM to 7:00 PM, Saturday from 9:00 AM to 5:00 PM, and Sunday from 10:00 AM to 4:00 PM. Holiday hours may vary.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Do you accept insurance?</h3>
+                    <div class="toggle-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Yes, we accept most major insurance plans. Please bring your insurance card with you, and our team will verify your coverage and process your prescription accordingly.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>How long does it take to fill a prescription?</h3>
+                    <div class="toggle-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Most prescriptions are ready within 15-20 minutes. For new prescriptions or those requiring insurance verification, it may take up to an hour. We also offer convenient text notifications when your prescription is ready.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Can I transfer my prescription from another pharmacy?</h3>
+                    <div class="toggle-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Absolutely! Just provide us with your prescription information and the name and phone number of your previous pharmacy. We'll handle the transfer process for you.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Do you offer delivery services?</h3>
+                    <div class="toggle-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Yes, we offer free local delivery for prescriptions within a 5-mile radius. Same-day delivery is available for orders placed before 2:00 PM. Contact us to schedule your delivery.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>What if I need a refill?</h3>
+                    <div class="toggle-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        You can request refills online through our website, via our mobile app, by calling us, or by bringing your empty prescription bottle to the pharmacy. We recommend requesting refills at least 48 hours in advance.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                faqItems.forEach(otherItem => {
+                    otherItem.classList.remove('active');
+                });
+                
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
